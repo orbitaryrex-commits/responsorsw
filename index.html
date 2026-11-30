@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsors — Creator &amp; Brand Sponsorships</title>
+  <link rel="icon" type="image/png" href="logo/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="logo/logo.png" alt="Responsors logo" class="brand-logo" />
+        <span class="brand-name">Responsors</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#listings">Creators</a>
+        <a href="#pricing">Plans</a>
+        <a href="#policies">Policies</a>
+        <span id="user-chip" class="user-chip" hidden></span>
+        <button type="button" class="btn btn-primary" id="post-listing-btn" hidden>Post Listing</button>
+        <button type="button" class="btn btn-outline" id="open-auth-btn">Sign In</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">Sponsorship Marketplace</p>
+          <h1>Connect creators and sponsors with transparent, flexible slots.</h1>
+          <p class="hero-copy">
+            Browse active creator placements, compare daily, weekly, and monthly sponsorship packages,
+            and manage live availability in one clean workspace.
+          </p>
+          <div class="hero-actions">
+            <a href="#listings" class="btn btn-primary">Explore Listings</a>
+            <button type="button" class="btn btn-secondary" id="toggle-owner-mode">
+              Owner: <span id="owner-status-label">Offline</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="images/hero-preview.png" alt="Sponsorship showcase preview" class="hero-img" />
+          <div class="hero-card-meta">
+            <span>Owner Contact</span>
+            <strong>orbitaryrex@gmail.com</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="listings" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Featured Creator Slots</h2>
+            <p>Toggle availability or filter slots by live status.</p>
+          </div>
+          <div class="filter-group">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="online">Online</button>
+            <button type="button" class="filter-btn" data-filter="offline">Offline</button>
+          </div>
+        </div>
+        <div id="listings-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Sponsorship Pricing Tiers</h2>
+            <p>Flexible daily, weekly, and monthly packages for brands and campaigns.</p>
+          </div>
+        </div>
+        <div class="grid pricing-grid">
+          <article class="card pricing-card">
+            <h3>Daily</h3>
+            <p class="price">$29 <span>/ day</span></p>
+            <p class="card-desc">Ideal for single-day product launches, flash drops, or quick tests.</p>
+            <button type="button" class="btn btn-outline select-plan-btn" data-plan="Daily ($29/day)">Select Daily</button>
+          </article>
+          <article class="card pricing-card featured">
+            <span class="badge">Popular</span>
+            <h3>Weekly</h3>
+            <p class="price">$149 <span>/ week</span></p>
+            <p class="card-desc">Sustained visibility across multi-video or recurring campaign placements.</p>
+            <button type="button" class="btn btn-primary select-plan-btn" data-plan="Weekly ($149/week)">Select Weekly</button>
+          </article>
+          <article class="card pricing-card">
+            <h3>Monthly</h3>
+            <p class="price">$499 <span>/ month</span></p>
+            <p class="card-desc">Full-month brand integration and priority placement across channels.</p>
+            <button type="button" class="btn btn-outline select-plan-btn" data-plan="Monthly ($499/month)">Select Monthly</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="policies" class="section">
+      <div class="container">
+        <h2>Legal &amp; Marketplace Policies</h2>
+        <div class="grid policy-grid">
+          <article class="card">
+            <h3>Terms of Service</h3>
+            <p>
+              Creators and sponsors agree to accurate campaign deliverables, honest metrics,
+              and respectful communication across all bookings. Responsors is not liable for deals or disputes between users.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Privacy Policy</h3>
+            <p>
+              Account preferences and booking inquiries are used solely to coordinate sponsorships.
+              Direct owner inquiries can be sent to orbitaryrex@gmail.com.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Refund &amp; Availability Policy</h3>
+            <p>
+              Listings marked Offline do not accept new bookings until switched back to Online.
+              Review terms before confirming any campaign slot.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="revenue" class="section section-alt" hidden>
+      <div class="container">
+        <h2>Owner Revenue</h2>
+        <p class="card-desc">Demo payments recorded in this browser. Total: <strong id="revenue-total">$0</strong></p>
+        <div class="table-wrap"><table class="rev-table"><thead><tr><th>Date</th><th>Listing</th><th>Method</th><th>Amount</th></tr></thead><tbody id="revenue-body"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Responsors. All rights reserved.</p>
+      <p><a href="#policies">Terms &amp; Liability Disclaimer</a> · <a href="#policies">Privacy Policy</a> · <a href="mailto:orbitaryrex@gmail.com">orbitaryrex@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <dialog id="auth-modal" class="modal">
+    <form method="dialog" id="auth-form" class="modal-box">
+      <div class="modal-head">
+        <h3>Sign in to Responsors</h3>
+        <button type="button" class="close-btn" id="close-auth-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-mode="login">Log In</button>
+        <button type="button" class="tab" data-mode="signup">Sign Up (New)</button>
+      </div>
+      <p class="hint">Use a Responsors password, <strong>not</strong> your Gmail/Google password.</p>
+      <label class="field"><span>Email</span>
+        <input type="email" id="auth-email" required placeholder="you@example.com" autocomplete="email" /></label>
+      <label class="field"><span>Password <button type="button" class="link-btn" id="gen-pass-btn">Generate Strong Password</button></span>
+        <input type="password" id="auth-password" required minlength="6" placeholder="Min 6 characters" autocomplete="current-password" /></label>
+      <div class="hint"><span id="strength-label">Strength: None</span> · <button type="button" class="link-btn" id="toggle-pass-btn">Show / Hide</button></div>
+      <label class="field" id="auth-role-field" hidden><span>Role</span>
+        <select id="auth-role"><option value="Sponsor">Sponsor / Brand</option><option value="Creator">Creator</option></select></label>
+      <label class="check" id="auth-consent-field" hidden>
+        <input type="checkbox" id="auth-consent" />
+        <span>I agree to the <a href="#policies" onclick="document.getElementById('auth-modal').close()">Terms &amp; Disclaimer</a> and <a href="#policies" onclick="document.getElementById('auth-modal').close()">Privacy Policy</a>, and understand Responsors is not liable for deals or disputes between users.</span>
+      </label>
+      <button type="submit" class="btn btn-primary full-width" id="auth-submit-btn">Log In</button>
+      <p id="auth-feedback" class="feedback" role="status"></p>
+    </form>
+  </dialog>
+
+  <!-- Post Listing + Demo Payment Modal -->
+  <dialog id="listing-modal" class="modal">
+    <form method="dialog" id="listing-form" class="modal-box">
+      <div class="modal-head">
+        <h3>Post a Listing</h3>
+        <button type="button" class="close-btn" id="close-listing-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <label class="field"><span>Channel / Brand name</span><input id="lst-creator" required maxlength="60" /></label>
+      <label class="field"><span>Niche</span><input id="lst-niche" required maxlength="60" /></label>
+      <label class="field"><span>What you want / offer</span><textarea id="lst-summary" required maxlength="200" rows="3"></textarea></label>
+      <p class="hint">Publishing fee: <strong>$5</strong> · listing is live for 30 days, then auto-expires.</p>
+      <div class="notice"><strong>Demo checkout:</strong> no payment is processed and card details are not stored. Do not enter real card numbers.</div>
+      <label class="field"><span>Payment method</span>
+        <select id="pay-method"><option>Card</option><option>UPI</option><option>Google Pay</option></select></label>
+      <div id="pay-fields"></div>
+      <button type="submit" class="btn btn-primary full-width">Pay &amp; Publish Now</button>
+      <p id="listing-feedback" class="feedback" role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
